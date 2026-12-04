@@ -264,8 +264,10 @@
         if (!opts.uhd && knownUhd(url)) opts.uhd = true;
         if (opts.uhd && TV.TIZEN && knownNoUhd(url)) { opts.uhd = false; opts._was4k = true; }
         if (TV.WEBOS && /\.ts(\?|$)/i.test(url) && knownHls(url)) { opts._hls = true; url = toHls(url); }
-        // Safari does not read a raw MPEG-TS channel (.ts), only HLS: the same channel as .m3u8 (Xtream and the like)
-        else if (TV.IOS && /\.ts(\?|$)/i.test(url)) { opts._hls = true; url = toHls(url); }
+        // A web browser (Safari, Chrome on Android) does not read a raw MPEG-TS channel (.ts), only HLS: the same channel
+        // as .m3u8 (Xtream and the like). Xtream's "/live/user/pass/id" without an extension is MPEG-TS too.
+        else if (TV.PREVIEW && /\.ts(\?|$)/i.test(url)) { opts._hls = true; url = toHls(url); }
+        else if (TV.PREVIEW && /^https?:\/\/[^?#]+\/live\/[^/?#]+\/[^/?#]+\/\d+(\?|$)/i.test(url)) { opts._hls = true; url = url.replace(/(\/\d+)(\?|$)/, "$1.m3u8$2"); }
         // A movie or an episode in .mkv: its tracks' languages and names read from the file first, the player closed
         // meanwhile, so the provider sees one connection at a time (js/mkv.js, #34)
         if (useAv && TV.mkv && TV.mkv.wanted(url, opts)) {
