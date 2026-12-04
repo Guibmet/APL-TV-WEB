@@ -55,9 +55,16 @@
     var step = 0;
     function shift(reset) {
         var o = reset || !on() ? [0, 0] : ORBIT[step = (step + 1) % ORBIT.length];
+        var v = document.querySelector("video.pvideo");
+        if (TV.fitNow) {
+            // web (js/webfit.js): the body already carries the scale that fits the phone; the shift is added to it
+            TV.fitShift = o; TV.fitNow();
+            var k = (TV.fit && TV.fit.scale) || 1;
+            if (v) v.style.transform = o[0] || o[1] ? "translate(" + (-o[0] / k) + "px," + (-o[1] / k) + "px)" : "";
+            return;
+        }
         document.body.style.transform = o[0] || o[1] ? "translate(" + o[0] + "px," + o[1] + "px)" : "";
         // the LG's picture is part of the page: it stays where it is
-        var v = document.querySelector("video.pvideo");
         if (v) v.style.transform = o[0] || o[1] ? "translate(" + (-o[0]) + "px," + (-o[1]) + "px)" : "";
     }
 

@@ -23,7 +23,8 @@
         b.style.position = "absolute";
         b.style.left = left + "px"; b.style.top = top + "px";
         b.style.transformOrigin = "0 0";
-        b.style.transform = "scale(" + s + ")";
+        var sh = TV.fitShift || [0, 0];     // deslocamento da proteção de tela (js/saver.js), junto com a escala
+        b.style.transform = (sh[0] || sh[1] ? "translate(" + sh[0] + "px," + sh[1] + "px) " : "") + "scale(" + s + ")";
         TV.fit = { scale: s, left: left, top: top };
         turn.style.display = h > w ? "flex" : "none";
         if (global.scrollX || global.scrollY) global.scrollTo(0, 0);      // the keyboard of the phone may have moved the page
