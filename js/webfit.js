@@ -59,9 +59,10 @@
         var btn = doc.createElement("button");
         btn.type = "button";
         btn.setAttribute("aria-label", "Tela cheia / Fullscreen");
-        btn.style.cssText = "position:fixed;top:6px;right:6px;z-index:10000;width:40px;height:40px;border:0;border-radius:10px;" +
-            "background:rgba(0,0,0,.55);color:#fff;font:600 22px/40px -apple-system,Segoe UI,sans-serif;text-align:center;padding:0;" +
-            "opacity:.45;touch-action:manipulation;-webkit-tap-highlight-color:transparent;";
+        btn.style.cssText = "position:fixed;top:12px;right:calc(12px + env(safe-area-inset-right, 0px));z-index:10000;width:46px;height:46px;" +
+            "border:1.5px solid rgba(255,255,255,.7);border-radius:12px;background:rgba(40,40,48,.85);color:#fff;" +
+            "font:600 26px/42px -apple-system,Segoe UI,sans-serif;text-align:center;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.6);" +
+            "opacity:.95;touch-action:manipulation;-webkit-tap-highlight-color:transparent;";
         function paint() { btn.textContent = isFs() ? "\u2715" : "\u26F6"; btn.title = isFs() ? "Sair da tela cheia" : "Tela cheia"; }
         // o toque no botão não deve virar tecla do controle (js/touch.js escuta o documento)
         ["touchstart", "touchmove", "touchend", "mousedown", "click"].forEach(function (ev) {
