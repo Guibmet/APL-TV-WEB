@@ -34,4 +34,52 @@
     global.addEventListener("orientationchange", function () { setTimeout(fit, 120); });
     if (global.visualViewport) global.visualViewport.addEventListener("resize", fit);
     TV.fitNow = fit;
+
+    /* ---------- Tela cheia (botão no canto superior direito) ----------
+       Android (Chrome): API de tela cheia. iPhone: o Safari não permite em páginas;
+       lá use Compartilhar > Adicionar à Tela de Início (abre sem barras). */
+    var de = doc.documentElement;
+    var reqFs = de.requestFullscreen || de.webkitRequestFullscreen || de.msRequestFullscreen;
+    var standalone = !!(global.navigator.standalone || (global.matchMedia && global.matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches));
+    function isFs() { return !!(doc.fullscreenElement || doc.webkitFullscreenElement); }
+    function save(v) { try { global.localStorage.setItem("apltv.fullscreen", v ? "1" : "0"); } catch (e) {} }
+    function wants() { try { return global.localStorage.getItem("apltv.fullscreen") === "1"; } catch (e) { return false; } }
+    function enter() {
+        try {
+            var p = reqFs.call(de);
+            if (p && p.then) p.then(function () {
+                try { if (global.screen.orientation && global.screen.orientation.lock) global.screen.orientation.lock("landscape").catch(function () {}); } catch (e) {}
+            }, function () {});
+        } catch (e) {}
+    }
+    function leave() {
+        try { (doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen).call(doc); } catch (e) {}
+    }
+    if (reqFs && !standalone) {
+        var btn = doc.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Tela cheia / Fullscreen");
+        btn.style.cssText = "position:fixed;top:6px;right:6px;z-index:10000;width:40px;height:40px;border:0;border-radius:10px;" +
+            "background:rgba(0,0,0,.55);color:#fff;font:600 22px/40px -apple-system,Segoe UI,sans-serif;text-align:center;padding:0;" +
+            "opacity:.45;touch-action:manipulation;-webkit-tap-highlight-color:transparent;";
+        function paint() { btn.textContent = isFs() ? "\u2715" : "\u26F6"; btn.title = isFs() ? "Sair da tela cheia" : "Tela cheia"; }
+        // o toque no botão não deve virar tecla do controle (js/touch.js escuta o documento)
+        ["touchstart", "touchmove", "touchend", "mousedown", "click"].forEach(function (ev) {
+            btn.addEventListener(ev, function (e) { e.stopPropagation(); }, false);
+        });
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            if (isFs()) { save(false); leave(); } else { save(true); enter(); }
+        }, false);
+        function mount() { if (!btn.parentNode) doc.documentElement.appendChild(btn); paint(); }
+        if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", mount); else mount();
+        ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+            doc.addEventListener(ev, function () { paint(); setTimeout(fit, 150); setTimeout(fit, 500); });
+        });
+        // se você deixou em tela cheia da última vez, o primeiro toque na página volta para ela (o navegador exige um toque)
+        if (wants()) {
+            var again = function () { doc.removeEventListener("touchend", again, true); if (!isFs()) enter(); };
+            doc.addEventListener("touchend", again, true);
+        }
+    }
 })(window);
