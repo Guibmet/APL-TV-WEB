@@ -1844,7 +1844,7 @@
         if (p && p !== "auto") return p;
         var nl = String(global.navigator && (global.navigator.language || global.navigator.userLanguage) || ""), m = nl.match(/[-_]([A-Za-z]{2})$/);
         if (m && nl.slice(0, 2).toLowerCase() === TV.lang) return m[1].toUpperCase();
-        return { fr: "FR", de: "DE", es: "ES", it: "IT", nl: "NL", pt: "PT", tr: "TR", en: "GB", sq: "AL", pl: "PL" }[TV.lang] || "US";
+        return { fr: "FR", de: "DE", es: "ES", it: "IT", nl: "NL", pt: "BR", tr: "TR", en: "GB", sq: "AL", pl: "PL" }[TV.lang] || "US";
     }
     var rightsMemo = null;
     function rights() {

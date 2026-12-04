@@ -11,14 +11,14 @@
     "use strict";
 
     var TV = global.TV = global.TV || {};
-    var TABLES = { fr: global.TV_LANG_FR || {}, es: global.TV_LANG_ES || {}, pl: global.TV_LANG_PL || {}, it: global.TV_LANG_IT || {} };
+    var TABLES = { fr: global.TV_LANG_FR || {}, es: global.TV_LANG_ES || {}, pl: global.TV_LANG_PL || {}, it: global.TV_LANG_IT || {}, pt: global.TV_LANG_PTBR || {} };
 
     function saved() {
         try { return (JSON.parse(global.localStorage.getItem("apltv.prefs") || "null") || {}).language; } catch (e) { return null; }
     }
     function screenLanguage() {
         var l = String((global.navigator && (global.navigator.language || global.navigator.userLanguage)) || "en").toLowerCase();
-        return l.indexOf("fr") === 0 ? "fr" : l.indexOf("es") === 0 ? "es" : l.indexOf("pl") === 0 ? "pl" : l.indexOf("it") === 0 ? "it" : "en";
+        return l.indexOf("fr") === 0 ? "fr" : l.indexOf("es") === 0 ? "es" : l.indexOf("pl") === 0 ? "pl" : l.indexOf("it") === 0 ? "it" : l.indexOf("pt") === 0 ? "pt" : "en";
     }
 
     var choice = saved();
@@ -37,6 +37,6 @@
 
     TV.t = t;
     TV.lang = lang;
-    TV.locale = lang === "fr" ? "fr-FR" : lang === "es" ? "es-ES" : lang === "pl" ? "pl-PL" : lang === "it" ? "it-IT" : "en-US";
+    TV.locale = lang === "fr" ? "fr-FR" : lang === "es" ? "es-ES" : lang === "pl" ? "pl-PL" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : "en-US";
     try { document.documentElement.lang = lang; } catch (e) {}
 })(window);

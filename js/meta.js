@@ -345,7 +345,7 @@
         if (p && p !== "auto") return p;
         var nl = String(global.navigator && (global.navigator.language || global.navigator.userLanguage) || ""), m = nl.match(/[-_]([A-Za-z]{2})$/);
         if (m && nl.slice(0, 2).toLowerCase() === TV.lang) return m[1].toUpperCase();
-        return { fr: "FR", pl: "PL", de: "DE", es: "ES", it: "IT", nl: "NL", pt: "PT" }[TV.lang] || "US";
+        return { fr: "FR", pl: "PL", de: "DE", es: "ES", it: "IT", nl: "NL", pt: "BR" }[TV.lang] || "US";
     }
     function filterOf(kind, id) {
         var sp = special(id);
@@ -690,7 +690,7 @@
     function esc0(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
 
     /* "7.8" with a decimal comma in French and Polish */
-    function fmt(n) { return n ? n.toFixed(1).replace(".", TV.lang === "fr" || TV.lang === "es" || TV.lang === "pl" || TV.lang === "it" ? "," : ".") : ""; }
+    function fmt(n) { return n ? n.toFixed(1).replace(".", TV.lang === "fr" || TV.lang === "es" || TV.lang === "pl" || TV.lang === "it" || TV.lang === "pt" ? "," : ".") : ""; }
     function known(item) { return memo[cacheKey(item)] || null; }      // what is already known, without asking TMDB
     function imdbBadge(n) { return n ? '<span class="imdb"><b>IMDb</b><span>' + fmt(n) + "</span></span>" : ""; }
 
